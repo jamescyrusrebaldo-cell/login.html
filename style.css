@@ -1,0 +1,430 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    overflow: hidden;
+    background: #050505;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.25;
+    z-index: -2;
+    animation: moveGlow 8s ease-in-out infinite alternate;
+}
+
+body::before {
+    background: #00eaff;
+    top: -180px;
+    left: -150px;
+}
+
+body::after {
+    background: #8a2be2;
+    bottom: -180px;
+    right: -150px;
+    animation-delay: 2s;
+}
+
+body > h1 {
+    animation: fadeDown 1s ease forwards;
+}
+
+h1 {
+    font-size: 45px;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #fff, #00eaff, #8a2be2);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientText 5s linear infinite;
+}
+
+.input-box {
+    width: 360px;
+    margin-bottom: 20px;
+    animation: slideUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+.input-box:nth-of-type(1) {
+    animation-delay: 0.2s;
+}
+
+.input-box:nth-of-type(2) {
+    animation-delay: 0.4s;
+}
+
+.input-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    font-size: 15px;
+    transition: 0.4s ease;
+    backdrop-filter: blur(10px);
+}
+
+.input-box input:hover {
+    border-color: rgba(0, 234, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.input-box input:focus {
+    border-color: #00eaff;
+    background: rgba(0, 234, 255, 0.08);
+    box-shadow:
+        0 0 10px rgba(0, 234, 255, 0.3),
+        0 0 30px rgba(0, 234, 255, 0.12);
+    transform: translateY(-3px) scale(1.01);
+}
+
+.input-box input::placeholder {
+    color: #777;
+    transition: 0.3s;
+}
+
+.input-box input:focus::placeholder {
+    color: #aaa;
+}
+
+button {
+    width: 360px;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s ease;
+    animation: slideUp 0.8s ease 0.6s forwards;
+    opacity: 0;
+}
+
+.Login,
+.Register {
+    background: linear-gradient(
+        90deg,
+        #00c6ff,
+        #0072ff,
+        #8a2be2,
+        #00c6ff
+    );
+    background-size: 300%;
+    animation:
+        slideUp 0.8s ease 0.6s forwards,
+        buttonGradient 5s linear infinite;
+    box-shadow:
+        0 0 20px rgba(0, 198, 255, 0.25);
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: 0.6s;
+}
+
+button:hover::before {
+    left: 130%;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+        0 0 20px rgba(0, 198, 255, 0.5),
+        0 0 50px rgba(138, 43, 226, 0.25);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+body > div:not(.register-container) {
+    text-align: center;
+    margin-top: 25px;
+    animation: fadeIn 1s ease 0.9s forwards;
+    opacity: 0;
+}
+
+p {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+a {
+    color: #00eaff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: white;
+    text-shadow:
+        0 0 8px #00eaff,
+        0 0 20px #00eaff;
+}
+
+.register-container {
+    width: 430px;
+    padding: 42px;
+    border-radius: 24px;
+    position: relative;
+    background: rgba(15, 15, 15, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.7),
+        inset 0 0 30px rgba(255, 255, 255, 0.02);
+    animation: containerIn 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.register-container::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        #00eaff,
+        transparent,
+        #8a2be2,
+        transparent
+    );
+    background-size: 300%;
+    animation: borderMove 6s linear infinite;
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.register-container h1 {
+    margin-bottom: 30px;
+}
+
+.register-container .input-box {
+    width: 100%;
+    animation: slideRight 0.8s ease forwards;
+}
+
+.register-container .input-box:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.register-container .input-box:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.register-container .input-box:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.register-container button {
+    width: 100%;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    animation: fadeIn 1s ease 0.9s forwards;
+    opacity: 0;
+}
+
+@keyframes moveGlow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(100px, 50px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-50px, 100px) scale(0.9);
+    }
+}
+
+@keyframes gradientText {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 200%;
+    }
+}
+
+@keyframes buttonGradient {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes containerIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes borderMove {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+@media (max-width: 500px) {
+    .register-container {
+        width: 90%;
+        padding: 30px 22px;
+    }
+
+    .input-box,
+    button {
+        width: 90%;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 55px;
+}
+
+.show-password {
+    position: absolute;
+    right: 8px;
+    bottom: 7px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    font-size: 18px;
+    color: #888;
+    opacity: 1;
+    animation: none;
+    transition: 0.3s ease;
+}
+
+.show-password:hover {
+    color: #00eaff;
+    background: transparent;
+    box-shadow: none;
+    transform: scale(1.1);
+}
